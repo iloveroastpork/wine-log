@@ -15,8 +15,8 @@
   "ml": "750",
   "venue": "Home",
   "paid": "cant remember",
-  "front": "",
-  "back": "",
+  "front": "img/loratoire-cdp-blanc-2023-front.jpg",
+  "back": "img/loratoire-cdp-blanc-2023-back.jpg",
   "shop": "Millésima Singapore",
   "shopUrl": "https://www.millesima.sg/l-oratoire-des-papes-chateauneuf-du-pape-2023.html",
   "listed": "105",
@@ -29,7 +29,9 @@
    "https://loratoiredespapes.fr/heritage/",
    "https://www.millesima.sg/l-oratoire-des-papes-chateauneuf-du-pape-2023.html"
   ],
-  "checked": "2026-10-26"
+  "checked": "2026-10-26",
+  "frontNote": "Nick’s photo",
+  "backNote": "Nick’s photo"
  },
  {
   "id": "gloriville-narrow-path-2022",
@@ -41,13 +43,13 @@
   "colour": "Red",
   "country": "China",
   "region": "Hebei",
-  "grapes": "100% Cabernet Sauvignon (赤霞珠)",
+  "grapes": "Cabernet Sauvignon (赤霞珠)\nRecorded as 100%; RAW WINE also lists Longyan, so the blend is unconfirmed",
   "style": "Medium-bodied · Still natural red",
   "abv": "13.2%",
   "ml": "750",
   "venue": "Coup",
   "paid": "cant remember",
-  "front": "",
+  "front": "img/gloriville-narrow-path-2022-front.jpg",
   "back": "",
   "shop": "Racine Wines Co.",
   "shopUrl": "https://www.racinewinesco.com/products/narrow-path-2022",
@@ -62,7 +64,8 @@
    "https://lacabane.hk/products/gloriville-narrow-path-cabernet-sauvignon-2022",
    "https://www.rawwine.com/wine/gloriville-narrow-path2022-2022-2022"
   ],
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "frontNote": "Stock bottle shot from the Sheet, source not recorded"
  },
  {
   "id": "manadero-garnacha-2022",
@@ -80,8 +83,8 @@
   "ml": "750",
   "venue": "",
   "paid": "",
-  "front": "",
-  "back": "",
+  "front": "img/manadero-garnacha-2022-front.jpg",
+  "back": "img/manadero-garnacha-2022-back.jpg",
   "shop": "Cellarbration (importer, enquire for stock)",
   "shopUrl": "https://cellarbration.com.sg/",
   "listed": "",
@@ -94,7 +97,9 @@
    "https://cellarbration.com.sg/",
    "https://www.foodpanda.sg/shop/dtrc/cold-storage-jelita/category/06a7a40a-3acf-46a3-ad2f-6435113be6aa"
   ],
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "frontNote": "Nick’s photo (IMG_7269)",
+  "backNote": "Nick’s photo (IMG_7270)"
  },
  {
   "id": "jauma-tikka-2024",
