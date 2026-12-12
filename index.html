@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nick's wine log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1ee,#1c0a12);--band:light-dark(#4a1226,#2c0f1c);--card:light-dark(#ffffff,#2a1220);--ink:light-dark(#22121a,#f4e9ec);--soft:light-dark(#6b5560,#c7b0b9);--line:light-dark(#e6d9dd,#43283a);--acc:light-dark(#b0123f,#ff8fa8);--gold:#e9c46a;--slot:light-dark(#efe4e7,#33192a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+header{background:var(--band);color:#f8eef1;padding:28px 16px 24px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+header h1{font-size:clamp(34px,7vw,52px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:14px;color:#e6cfd6}
+.stats b{display:block;font:400 28px/1 "DM Serif Display",serif;color:var(--gold)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px}
+input{flex:1 1 200px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px;padding:12px 0 40px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ph{aspect-ratio:3/4;background:var(--slot);display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:12px;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .rate{position:absolute;top:8px;right:8px;background:var(--band);color:var(--gold);border-radius:999px;padding:2px 10px;font-weight:600;font-size:14px}
+.card .t{padding:10px 12px 12px}
+.card h3{font-size:19px}
+.card p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.msg{padding:40px 0;color:var(--soft)}
+#detail{padding-bottom:48px}
+.back{display:inline-flex;align-items:center;min-height:44px;margin:12px 0;text-decoration:none;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:760px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.pics{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.pics figure{flex:0 0 86%;margin:0;scroll-snap-align:start}
+@media(min-width:760px){.pics figure{flex-basis:calc(50% - 5px)}}
+.pics figcaption{font-size:13px;color:var(--soft);padding-top:4px}
+.big h2{font-size:clamp(32px,6vw,48px)}
+.sub{color:var(--soft);margin-top:6px}
+.score{display:flex;align-items:baseline;gap:8px;margin:18px 0 6px}
+.score b{font:400 56px/1 "DM Serif Display",serif;color:var(--acc)}
+.score span{color:var(--soft)}
+blockquote{margin:12px 0 0;padding:14px 16px;background:var(--band);color:#f8eef1;border-radius:12px;font-size:18px}
+blockquote small{display:block;color:var(--gold);font-size:13px;margin-bottom:4px}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px 20px;margin:28px 0}
+dt{font-size:13px;color:var(--soft)}dd{margin:0;white-space:pre-line}
+section{border-top:1px solid var(--line);padding:20px 0}
+section h3{font-size:26px;margin-bottom:8px}
+section p{margin:0;max-width:70ch}
+.buy{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:8px}
+.buy b{font:400 30px/1 "DM Serif Display",serif}
+ol{margin:0;padding-left:20px;font-size:14px}ol a{overflow-wrap:anywhere}
+.muted{color:var(--soft);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Nick's wine log</h1><div class="stats" id="stats"><div><b>…</b>bottles logged</div></div></div></header>
+<main class="wrap">
+<div id="list">
+<div class="bar"><input id="q" type="search" placeholder="Search wine, grape, region, notes" aria-label="Search"><select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="rating">Highest rated</option><option value="name">A to Z</option></select></div>
+<div class="grid" id="grid"></div>
+<div class="msg" id="msg">Loading your wines…</div>
+</div>
+<div id="detail" hidden></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>typeof u==='string'&&/^https:\/\//.test(u)?u:'';
+const img=f=>typeof f==='string'&&/^img\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/.test(f)?f:'';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]} ${MON[+m[2]-1]} ${m[1]}`:(s||'')};
+const hasR=w=>typeof w.rating==='number';
+let wines=[];
+
+function stats(){
+  const r=wines.filter(hasR);
+  const avg=r.length?(r.reduce((a,w)=>a+w.rating,0)/r.length).toFixed(1):'–';
+  const ctry=new Set(wines.map(w=>w.country).filter(Boolean)).size;
+  $('#stats').innerHTML=`<div><b>${wines.length}</b>bottles logged</div><div><b>${avg}</b>average rating</div><div><b>${ctry}</b>countries</div>`;
+}
+function cards(){
+  const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value;
+  let l=wines.filter(w=>!q||[w.wine,w.vintage,w.grapes,w.region,w.country,w.notes,w.style,w.colour].join(' ').toLowerCase().includes(q));
+  l.sort(s==='rating'?(a,b)=>(hasR(b)?b.rating:-1)-(hasR(a)?a.rating:-1):s==='name'?(a,b)=>String(a.wine).localeCompare(String(b.wine)):(a,b)=>String(b.tasted||'').localeCompare(String(a.tasted||'')));
+  $('#grid').innerHTML=l.map(w=>{const f=img(w.front);return `<a class="card" href="#${esc(w.id)}"><div class="ph">${f?`<img src="${f}" alt="Front label of ${esc(w.wine)}" loading="lazy">`:'Photo to come'}${hasR(w)?`<span class="rate">${esc(w.rating)}</span>`:''}</div><div class="t"><h3>${esc(w.wine)}</h3><p>${esc([w.vintage,w.region||w.country].filter(Boolean).join(' · '))}</p></div></a>`}).join('');
+  $('#msg').hidden=l.length>0;
+  if(!l.length&&wines.length)$('#msg').textContent='No wines match that search.';
+}
+function detail(w){
+  const f=img(w.front),b=img(w.back);
+  const pic=(src,cap)=>`<figure><div class="ph">${src?`<img src="${src}" alt="${esc(cap)} of ${esc(w.wine)}">`:cap+' to come'}</div><figcaption>${cap}${src&&cap==='Front label'&&w.frontNote?' · '+esc(w.frontNote):''}${src&&cap==='Back label'&&w.backNote?' · '+esc(w.backNote):''}</figcaption></figure>`;
+  const facts=[['Tasted',day(w.tasted)],['Where',w.venue],['Colour',w.colour],['Country',w.country],['Region',w.region],['Grapes',w.grapes],['Style',w.style],['ABV',w.abv],['Bottle',w.ml?w.ml+' ml':''],['Paid',w.paid]].filter(x=>x[1]);
+  const shop=url(w.shopUrl);
+  const src=(Array.isArray(w.sources)?w.sources:[]).map(url).filter(Boolean);
+  $('#detail').innerHTML=`<a class="back" href="#">‹ All wines</a>
+  <div class="hero"><div class="pics">${pic(f,'Front label')}${pic(b,'Back label')}</div>
+  <div class="big"><h2>${esc(w.wine)}</h2><div class="sub">${esc([w.vintage,w.region,w.country].filter(Boolean).join(' · '))}</div>
+  <div class="score">${hasR(w)?`<b>${esc(w.rating)}</b><span>out of 10</span>`:'<span>Not rated yet</span>'}</div>
+  ${w.notes?`<blockquote><small>My tasting notes</small>${esc(w.notes)}</blockquote>`:''}
+  <dl>${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div></div>
+  <section><h3>Buying in Singapore</h3><div class="buy">${w.listed?`<b>S$${esc(w.listed)}</b>`:''}${w.shop?(shop?`<a href="${esc(shop)}">${esc(w.shop)}</a>`:`<span>${esc(w.shop)}</span>`):'<span class="muted">No Singapore seller found yet</span>'}</div>${w.buying?`<p>${esc(w.buying)}</p>`:''}</section>
+  ${w.aboutWine?`<section><h3>About the wine</h3><p>${esc(w.aboutWine)}</p></section>`:''}
+  ${w.aboutMaker?`<section><h3>About the winemaker</h3><p>${esc(w.aboutMaker)}</p></section>`:''}
+  ${src.length?`<section><h3>Sources</h3><ol>${src.map(u=>`<li><a href="${esc(u)}">${esc(u.replace(/^https:\/\/(www\.)?/,''))}</a></li>`).join('')}</ol>${w.checked?`<p class="muted">Last checked ${esc(day(w.checked))}</p>`:''}</section>`:''}`;
+}
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const w=id&&wines.find(x=>x.id===id);
+  $('#list').hidden=!!w;$('#detail').hidden=!w;
+  if(w){detail(w);window.scrollTo(0,0)}
+}
+function render(){stats();cards();route()}
+$('#q').addEventListener('input',cards);
+$('#sort').addEventListener('change',cards);
+window.addEventListener('hashchange',route);
+
+(async()=>{
+  try{
+    const r=await fetch('wines.json',{cache:'no-cache'});
+    if(!r.ok)throw 0;
+    const d=await r.json();
+    wines=(Array.isArray(d)?d:[]).filter(w=>w&&typeof w.id==='string');
+    if(!wines.length)$('#msg').textContent='No wines logged yet.';
+    render();
+  }catch(e){$('#msg').textContent='Could not load the wines just now. Try reloading.'}
+})();
+}
+</script>
+</body>
+</html>
