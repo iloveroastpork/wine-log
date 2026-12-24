@@ -29,7 +29,7 @@ h1,h2,h3{font-weight:450;text-transform:uppercase;letter-spacing:-.02em;line-hei
 .top h1 span{display:block}
 #chrome{position:absolute;right:clamp(10px,6vw,120px);bottom:clamp(14px,2.4vw,34px);height:min(84%,560px);width:auto;aspect-ratio:686/971;pointer-events:none;animation:hang 9s ease-in-out infinite alternate;transform-origin:55% 0}
 @keyframes hang{from{transform:rotate(-4deg) translateY(-6px)}to{transform:rotate(4deg) translateY(8px)}}
-@media(max-width:700px){.top{min-height:440px}#chrome{height:62%}}
+@media(max-width:700px){.top{min-height:max(460px,112vw)}.top h1{font-size:18.5vw}#chrome{height:58%}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px var(--gap);background:var(--mag);padding:var(--pad)}
 .stats div{font-size:clamp(15px,1.9vw,27px);line-height:1.25}
 .stats b{display:block;font-weight:400;font-size:clamp(46px,9vw,124px);line-height:.95;letter-spacing:-.04em;margin-bottom:.09em}
