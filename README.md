@@ -1,4 +1,4 @@
-# Nick's wine log
+# Jiak Jiu
 
 A phone-first gallery of the wines Nick has tasted: bottle photos, his ratings and notes, and research on each wine, its winemaker and where to buy it in Singapore.
 

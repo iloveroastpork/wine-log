@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e644cc">
-<title>Nick's wine log</title>
+<title>Jiak Jiu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..500&display=swap" rel="stylesheet">
 <style>
@@ -24,12 +24,12 @@ h1,h2,h3{font-weight:450;text-transform:uppercase;letter-spacing:-.02em;line-hei
 
 /* header, list page */
 .top{position:relative;display:flex;align-items:flex-start;min-height:clamp(330px,60vh,600px);padding:clamp(28px,5vw,72px) var(--pad);color:#fff}
-.top h1{position:relative;z-index:1;font-size:clamp(54px,12.4vw,184px);line-height:.92;letter-spacing:-.035em}
+.top h1{position:relative;z-index:1;font-size:clamp(104px,15.5vw,240px);line-height:.88;letter-spacing:-.035em}
 .top h1 a{color:inherit;text-decoration:none}
 .top h1 span{display:block}
 #chrome{position:absolute;right:clamp(10px,6vw,120px);bottom:clamp(14px,2.4vw,34px);height:min(84%,560px);width:auto;aspect-ratio:686/971;pointer-events:none;animation:hang 9s ease-in-out infinite alternate;transform-origin:55% 0}
 @keyframes hang{from{transform:rotate(-4deg) translateY(-6px)}to{transform:rotate(4deg) translateY(8px)}}
-@media(max-width:700px){.top{min-height:max(460px,112vw)}.top h1{font-size:18.5vw}#chrome{height:58%}}
+@media(max-width:700px){.top{min-height:max(460px,128vw)}.top h1{font-size:33vw}#chrome{height:52%}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px var(--gap);background:var(--mag);padding:var(--pad)}
 .stats div{font-size:clamp(15px,1.9vw,27px);line-height:1.25}
 .stats b{display:block;font-weight:400;font-size:clamp(46px,9vw,124px);line-height:.95;letter-spacing:-.04em;margin-bottom:.09em}
@@ -114,7 +114,7 @@ section:nth-of-type(even){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 </head>
 <body>
 <div class="sky" aria-hidden="true"><canvas id="bg"></canvas></div><div class="grain" aria-hidden="true"></div>
-<header><div class="top"><h1><a href="#"><span>Nick's</span> <span>wine log</span></a></h1><img id="chrome" src="img/chrome-grapes.webp" alt="" width="686" height="971"></div><div class="stats" id="stats"><div><b>…</b>bottles logged</div></div></header>
+<header><div class="top"><h1><a href="#"><span>Jiak</span> <span>Jiu</span></a></h1><img id="chrome" src="img/chrome-grapes.webp" alt="" width="686" height="971"></div><div class="stats" id="stats"><div><b>…</b>bottles logged</div></div></header>
 <main class="wrap">
 <div id="list">
 <div class="bar"><input id="q" type="search" placeholder="Search wine, grape, region, notes" aria-label="Search"><select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="rating">Highest rated</option><option value="name">A to Z</option></select></div>
