@@ -32,7 +32,17 @@
   ],
   "checked": "2026-10-26",
   "frontNote": "Nick’s photo",
-  "backNote": "Nick’s photo"
+  "backNote": "Nick’s photo",
+  "crop": "top",
+  "cut": "img/loratoire-cdp-blanc-2023-cut.webp",
+  "shades": [
+   "#8c7a9a",
+   "#b08bc0",
+   "#5f7a4e",
+   "#6fa05a",
+   "#2a1838",
+   "#6a3a8f"
+  ]
  },
  {
   "id": "gloriville-narrow-path-2022",
@@ -67,7 +77,17 @@
    "https://www.rawwine.com/wine/gloriville-narrow-path2022-2022-2022"
   ],
   "checked": "2026-12-12",
-  "frontNote": "Stock bottle shot from the Sheet, source not recorded"
+  "frontNote": "Stock bottle shot from the Sheet, source not recorded",
+  "crop": "",
+  "cut": "img/gloriville-narrow-path-2022-cut.webp",
+  "shades": [
+   "#6d9a80",
+   "#7fb69a",
+   "#a0584f",
+   "#d9402f",
+   "#0f2a22",
+   "#b81f2d"
+  ]
  },
  {
   "id": "manadero-garnacha-2022",
@@ -102,7 +122,17 @@
   ],
   "checked": "2026-12-12",
   "frontNote": "Nick’s photo (IMG_7269)",
-  "backNote": "Nick’s photo (IMG_7270)"
+  "backNote": "Nick’s photo (IMG_7270)",
+  "crop": "top",
+  "cut": "img/manadero-garnacha-2022-cut.webp",
+  "shades": [
+   "#6f7d55",
+   "#9aa87a",
+   "#7a4a3c",
+   "#8fb04a",
+   "#141c10",
+   "#3f6b35"
+  ]
  },
  {
   "id": "jauma-tikka-2024",
@@ -135,7 +165,17 @@
    "https://www.jauma.com/product-page/2024-tikka-the-cosmic-cat",
    "https://www.templecellars.com/collections/new-in/products/jauma-tikka-the-cosmic-cat-2024"
   ],
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "crop": "top",
+  "cut": "img/jauma-tikka-2024-cut.webp",
+  "shades": [
+   "#4a5a78",
+   "#3f8fc4",
+   "#b34b2b",
+   "#e08a1e",
+   "#0b1626",
+   "#1c5fb0"
+  ]
  },
  {
   "id": "raats-original-chenin-blanc",
@@ -169,7 +209,17 @@
    "https://www.thewinesociety.com/product/raats-original-chenin-blanc-polkadraai-hills-2024-en.aspx",
    "https://www.stellezvine.com.sg/product-page/raats-original-chenin-blanc"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "crop": "top",
+  "cut": "img/raats-original-chenin-blanc-cut.webp",
+  "shades": [
+   "#7d78a8",
+   "#a79bd6",
+   "#8a6a3c",
+   "#c9a23c",
+   "#14142c",
+   "#3d3f9c"
+  ]
  },
  {
   "id": "schmitt-nieder-florsheimer-pinot-noir-2023",
@@ -204,7 +254,17 @@
    "https://blackrockcellar.com/products/bianka-and-daniel-schmitt-pinot-noir-2023",
    "https://www.npwines.com/products/weingut-bianka-und-daniel-schmitt-nieder-florsheimer-spatburgunder-2022"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "crop": "top",
+  "cut": "img/schmitt-nieder-florsheimer-pinot-noir-2023-cut.webp",
+  "shades": [
+   "#5c86b0",
+   "#d99aae",
+   "#4a78b8",
+   "#e8a08a",
+   "#142848",
+   "#2f62c0"
+  ]
  },
  {
   "id": "doom-juice-weiss",
@@ -240,7 +300,17 @@
    "https://marketwinestore.com.au/products/doom-juice-weiss-2024",
    "https://www.danmurphys.com.au/product/DM_489116/doom-juice-weiss"
   ],
-  "checked": "2026-12-19"
+  "checked": "2026-12-19",
+  "crop": "top",
+  "cut": "img/doom-juice-weiss-cut.webp",
+  "shades": [
+   "#9a8a3a",
+   "#e07a62",
+   "#b5502f",
+   "#b5b02c",
+   "#1a0f0c",
+   "#e0452f"
+  ]
  },
  {
   "id": "duckman-quaaaq-quaaaq",
@@ -277,7 +347,17 @@
    "https://cavebombarda.com/bairrada/273-joao-pato-aka-duckman-quaaaq-quaaaq.html",
    "https://uncorkmexico.com/shop/wines/white/duckman-quaaaq-quaaaq/"
   ],
-  "checked": "2026-12-20"
+  "checked": "2026-12-20",
+  "crop": "top",
+  "cut": "img/duckman-quaaaq-quaaaq-cut.webp",
+  "shades": [
+   "#3f7f86",
+   "#d58a98",
+   "#4a6b4a",
+   "#e08a93",
+   "#10282e",
+   "#2f8f9a"
+  ]
  },
  {
   "id": "finca-montalvillo-crianza",
@@ -316,7 +396,17 @@
    "https://www.decanter.com/wine-reviews/spain/northern-spain/vinedos-montalvillo-finca-montalvillo-rioja-2018-36592",
    "https://www.jamessuckling.com/tasting-notes/284168/finca-montalvillo-rioja-crianza-2020"
   ],
-  "checked": "2026-12-20"
+  "checked": "2026-12-20",
+  "crop": "",
+  "cut": "img/finca-montalvillo-crianza-cut.webp",
+  "shades": [
+   "#8a6a66",
+   "#c98a86",
+   "#9c2b30",
+   "#c9863a",
+   "#14141c",
+   "#c8141f"
+  ]
  },
  {
   "id": "toro-de-piedra-red-blend-2021",
@@ -350,7 +440,17 @@
    "https://torodepiedra.com/nosotros/",
    "https://www.nataliemaclean.com/wineries/info/requingua/19300"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-23",
+  "crop": "top bottom",
+  "cut": "img/toro-de-piedra-red-blend-2021-cut.webp",
+  "shades": [
+   "#9a8262",
+   "#c09a74",
+   "#5a7a30",
+   "#7ba032",
+   "#2c1810",
+   "#8a3f1e"
+  ]
  },
  {
   "id": "cosme-palacio-crianza-2018",
@@ -387,6 +487,16 @@
    "https://spanishwinelover.com/winerie/cosme-palacio",
    "https://thedrinksbusiness.com/2022/10/cosme-palacio-championing-laguardia"
   ],
-  "checked": "2026-12-23"
+  "checked": "2026-12-23",
+  "crop": "top bottom",
+  "cut": "img/cosme-palacio-crianza-2018-cut.webp",
+  "shades": [
+   "#a08a68",
+   "#c4a878",
+   "#8a5a44",
+   "#c79a3a",
+   "#3a1418",
+   "#8f2236"
+  ]
  }
 ]
