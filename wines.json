@@ -1,6 +1,7 @@
 [
  {
   "id": "loratoire-cdp-blanc-2023",
+  "type": "Wine",
   "wine": "L’Oratoire des Papes Châteauneuf-du-Pape Blanc",
   "vintage": "2023",
   "rating": 7.5,
@@ -35,6 +36,7 @@
  },
  {
   "id": "gloriville-narrow-path-2022",
+  "type": "Wine",
   "wine": "Gloriville Narrow Path 橙照葵然 · 窄径",
   "vintage": "2022",
   "rating": 8.0,
@@ -69,6 +71,7 @@
  },
  {
   "id": "manadero-garnacha-2022",
+  "type": "Wine",
   "wine": "Manadero Colección de Parcelas Garnacha",
   "vintage": "2022",
   "rating": null,
@@ -103,6 +106,7 @@
  },
  {
   "id": "jauma-tikka-2024",
+  "type": "Wine",
   "wine": "Jauma Tikka the Cosmic Cat",
   "vintage": "2024",
   "rating": null,
@@ -135,6 +139,7 @@
  },
  {
   "id": "raats-original-chenin-blanc",
+  "type": "Wine",
   "wine": "Raats Original Chenin Blanc (Unoaked)",
   "vintage": "",
   "rating": null,
@@ -168,6 +173,7 @@
  },
  {
   "id": "schmitt-nieder-florsheimer-pinot-noir-2023",
+  "type": "Wine",
   "wine": "Bianka und Daniel Schmitt Nieder-Flörsheimer Pinot Noir",
   "vintage": "2023",
   "rating": null,
@@ -202,6 +208,7 @@
  },
  {
   "id": "doom-juice-weiss",
+  "type": "Wine",
   "wine": "Doom Juice Weiss",
   "vintage": "",
   "rating": null,
@@ -237,6 +244,7 @@
  },
  {
   "id": "duckman-quaaaq-quaaaq",
+  "type": "Wine",
   "wine": "João Pato aka Duckman ‘Quaaaq Quaaaq’ Branco",
   "vintage": "",
   "rating": 7,
@@ -273,6 +281,7 @@
  },
  {
   "id": "finca-montalvillo-crianza",
+  "type": "Wine",
   "wine": "Viñedos Montalvillo Finca-Montalvillo Rioja Crianza",
   "vintage": "",
   "rating": 6.5,
@@ -311,6 +320,7 @@
  },
  {
   "id": "toro-de-piedra-red-blend-2021",
+  "type": "Wine",
   "wine": "Toro de Piedra Reserve Red Blend",
   "vintage": "2021",
   "rating": 6.5,
@@ -344,6 +354,7 @@
  },
  {
   "id": "cosme-palacio-crianza-2018",
+  "type": "Wine",
   "wine": "Cosme Palacio Vino de Laguardia Rioja Crianza",
   "vintage": "2018",
   "rating": 7.5,
