@@ -46,12 +46,21 @@ h1,h2,h3{font-weight:450;text-transform:uppercase;letter-spacing:-.02em;line-hei
 .one .stats b{display:inline;font-size:inherit;letter-spacing:0;margin:0 .3em 0 0}
 
 /* list */
-.bar{display:flex;flex-wrap:wrap;margin:var(--gap) 0}
+.bar{display:flex;flex-wrap:wrap;gap:2px;margin:var(--gap) 0}
+.bar input{flex:1 0 100%}
+.bar select{flex:1 1 calc(50% - 2px)}
+@media(min-width:700px){.bar select{flex:1 1 0}}
+@media(min-width:1100px){.bar input{flex:2.2 1 0}}
+.info{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;margin-bottom:var(--gap);padding:10px var(--pad);background:var(--cream)}
+.info p{margin:0;font-size:16px;line-height:1.35;padding:6px 0}
+.info button{font:inherit;font-size:16px;color:var(--ink);background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.info p button{display:inline-flex;align-items:center}
 input,select{font:inherit;font-size:17px;color:var(--ink);background:var(--cream);border:0;border-radius:0;min-height:58px;padding:0 var(--pad)}
-input{flex:1 1 230px;-webkit-appearance:none;appearance:none}
+input{width:100%;-webkit-appearance:none;appearance:none}
 input::placeholder{color:var(--soft);opacity:1}
-select{flex:0 1 auto;-webkit-appearance:none;appearance:none;cursor:pointer;padding-right:46px;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230d0b0c' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center}
-@media(max-width:520px){input,select{flex:1 1 100%}}
+select{width:100%;-webkit-appearance:none;appearance:none;cursor:pointer;padding:0 38px 0 clamp(14px,1.4vw,22px);text-overflow:ellipsis;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230d0b0c' stroke-width='1.6'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+#sort{background-color:var(--lime)}
+select.on{background-color:var(--mag)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:-3px;box-shadow:0 0 0 3px #fff}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);padding-bottom:var(--gap)}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-decoration:none;background:var(--cream)}
@@ -100,9 +109,10 @@ section:nth-of-type(odd) h3{background:var(--lime)}
 .buy b{font-weight:400;font-size:clamp(40px,4vw,60px);line-height:1;letter-spacing:-.03em}
 ol{margin:0;padding-left:22px;font-size:15px}ol a{overflow-wrap:anywhere}li+li{margin-top:6px}
 .body .muted{color:var(--soft);font-size:15px}ol+.muted{margin-top:14px}
+.pics.solo figure{flex-basis:100%}
 @media(min-width:860px){
 .hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.pics figure{flex-basis:50%}
+.pics:not(.solo) figure{flex-basis:50%}
 dl{grid-template-columns:repeat(4,minmax(0,1fr))}
 section{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 section:nth-of-type(even) h3{order:1}
@@ -114,12 +124,13 @@ section:nth-of-type(even){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 </head>
 <body>
 <div class="sky" aria-hidden="true"><canvas id="bg"></canvas></div><div class="grain" aria-hidden="true"></div>
-<header><div class="top"><h1><a href="#"><span>Jiak</span> <span>Jiu</span></a></h1><img id="chrome" src="img/chrome-grapes.webp" alt="" width="686" height="971"></div><div class="stats" id="stats"><div><b>…</b>bottles logged</div></div></header>
+<header><div class="top"><h1><a href="#"><span>Jiak</span> <span>Jiu</span></a></h1><img id="chrome" src="img/chrome-grapes.webp" alt="" width="686" height="971"></div><div class="stats" id="stats"><div><b>…</b>drinks logged</div></div></header>
 <main class="wrap">
 <div id="list">
-<div class="bar"><input id="q" type="search" placeholder="Search wine, grape, region, notes" aria-label="Search"><select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="rating">Highest rated</option><option value="name">A to Z</option></select></div>
+<div class="bar"><input id="q" type="search" placeholder="Search name, region, notes" aria-label="Search"><select id="sort" aria-label="Sort"><option value="date">Newest first</option><option value="rating">Highest rated</option><option value="name">A to Z</option></select><select id="fType" aria-label="Drink"></select><select id="fColour" aria-label="Colour"></select><select id="fCountry" aria-label="Country"></select><select id="fPrice" aria-label="Price"></select></div>
+<div class="info" id="info" aria-live="polite" hidden></div>
 <div class="grid" id="grid"></div>
-<div class="msg" id="msg">Loading your wines…</div>
+<div class="msg" id="msg">Loading the list…</div>
 </div>
 <div id="detail" hidden></div>
 </main>
@@ -138,32 +149,72 @@ function stats(){
   const r=wines.filter(hasR);
   const avg=r.length?(r.reduce((a,w)=>a+w.rating,0)/r.length).toFixed(1):'–';
   const ctry=new Set(wines.map(w=>w.country).filter(Boolean)).size;
-  $('#stats').innerHTML=`<div><b>${wines.length}</b>bottles logged</div><div><b>${avg}</b>average rating</div><div><b>${ctry}</b>countries</div>`;
+  $('#stats').innerHTML=`<div><b>${wines.length}</b>drinks logged</div><div><b>${avg}</b>average rating</div><div><b>${ctry}</b>countries</div>`;
 }
+// price: what was paid if that is a number, otherwise the Singapore shop price
+const num=v=>{const m=/^\s*(?:S?\$)?\s*(\d[\d,]*(?:\.\d+)?)/.exec(String(v??''));return m?+m[1].replace(/,/g,''):null};
+const price=w=>num(w.paid)??num(w.listed);
+const band=w=>{const p=price(w);return p===null?'none':p<50?'low':p<=100?'mid':'high'};
+// every entry is a wine unless its type says otherwise; any new type shows up by itself
+const type=w=>w.type||'Wine',isWine=w=>type(w)==='Wine';
+const extra=w=>w.extra&&typeof w.extra==='object'?Object.entries(w.extra):[];
+const FILTERS=[
+  {el:'#fType',any:'Any drink',get:type,list:()=>names(type)},
+  {el:'#fColour',any:'Any colour',get:w=>w.colour||'',list:()=>names(w=>w.colour)},
+  {el:'#fCountry',any:'Any country',get:w=>w.country||'',list:()=>names(w=>w.country)},
+  {el:'#fPrice',any:'Any price',get:band,list:()=>[['low','Under $50'],['mid','$50 to $100'],['high','Over $100'],['none','No price yet']]}
+];
+const names=get=>[...new Set(wines.map(get).filter(Boolean))].sort((a,b)=>a.localeCompare(b)).map(v=>[v,v]);
+const found=(w,q)=>!q||[w.wine,w.vintage,w.grapes,w.region,w.country,w.notes,w.style,w.colour,type(w),...extra(w).flat()].join(' ').toLowerCase().includes(q);
+// wines that pass the search and every filter, leaving one filter out when asked
+const matches=(q,skip)=>wines.filter(w=>found(w,q)&&FILTERS.every(f=>f===skip||!f.val||f.get(w)===f.val));
+function filters(q){
+  for(const f of FILTERS)f.val=$(f.el).value;
+  for(const f of FILTERS){
+    const pool=matches(q,f);
+    const opts=f.list().map(([v,t])=>[v,t,pool.filter(w=>f.get(w)===v).length]).filter(([v,,n])=>n||v===f.val);
+    $(f.el).innerHTML=`<option value="">${f.any}</option>`+opts.map(([v,t,n])=>`<option value="${esc(v)}"${v===f.val?' selected':''}>${esc(t)} (${n})</option>`).join('');
+    $(f.el).hidden=new Set(wines.map(f.get).filter(Boolean)).size<2;
+    $(f.el).classList.toggle('on',!!f.val);
+  }
+}
+function info(q,shown){
+  const on=q||FILTERS.some(f=>f.val),p=FILTERS.find(f=>f.el==='#fPrice');
+  $('#info').hidden=!on;
+  if(!on)return;
+  const blank=p.val&&p.val!=='none'?matches(q,p).filter(w=>band(w)==='none').length:0;
+  $('#info').innerHTML=`<p>${shown} of ${wines.length} drinks.${p.val&&p.val!=='none'?' Price is what I paid, or the Singapore shop price.':''}${blank?` ${blank} more ${blank===1?'has':'have'} no price yet. <button type="button" data-do="blank">Show ${blank===1?'it':'them'}</button>`:''}</p><button type="button" data-do="clear">Clear all</button>`;
+}
+function clear(){$('#q').value='';for(const f of FILTERS)$(f.el).value='';cards()}
 function cards(){
   const q=$('#q').value.trim().toLowerCase(),s=$('#sort').value;
-  let l=wines.filter(w=>!q||[w.wine,w.vintage,w.grapes,w.region,w.country,w.notes,w.style,w.colour].join(' ').toLowerCase().includes(q));
+  filters(q);
+  let l=matches(q);
+  info(q,l.length);
   l.sort(s==='rating'?(a,b)=>(hasR(b)?b.rating:-1)-(hasR(a)?a.rating:-1):s==='name'?(a,b)=>String(a.wine).localeCompare(String(b.wine)):(a,b)=>String(b.tasted||'').localeCompare(String(a.tasted||'')));
-  $('#grid').innerHTML=l.map(w=>{const f=img(w.front);return `<a class="card" href="#${esc(w.id)}"><div class="t"><h3>${esc(w.wine)}</h3><p>${esc([w.vintage,w.region||w.country].filter(Boolean).join(' · '))}</p>${hasR(w)?`<span class="rate">${esc(w.rating)}</span>`:''}</div><div class="ph">${f?`<img src="${f}" alt="Front label of ${esc(w.wine)}" loading="lazy">`:'Photo to come'}</div></a>`}).join('');
+  $('#grid').innerHTML=l.map(w=>{const f=img(w.front);return `<a class="card" href="#${esc(w.id)}"><div class="t"><h3>${esc(w.wine)}</h3><p>${esc([isWine(w)?'':type(w),w.vintage,w.region||w.country].filter(Boolean).join(' · '))}</p>${hasR(w)?`<span class="rate">${esc(w.rating)}</span>`:''}</div><div class="ph">${f?`<img src="${f}" alt="${isWine(w)?'Front label of ':''}${esc(w.wine)}" loading="lazy">`:'Photo to come'}</div></a>`}).join('');
   $('#msg').hidden=l.length>0;
-  if(!l.length&&wines.length)$('#msg').textContent='No wines match that search.';
+  if(!l.length&&wines.length)$('#msg').textContent='No drinks match those choices.';
 }
 function detail(w){
   const f=img(w.front),b=img(w.back);
-  const pic=(src,cap)=>`<figure><div class="ph">${src?`<img src="${src}" alt="${esc(cap)} of ${esc(w.wine)}">`:cap+' to come'}</div><figcaption>${cap}${src&&cap==='Front label'&&w.frontNote?' · '+esc(w.frontNote):''}${src&&cap==='Back label'&&w.backNote?' · '+esc(w.backNote):''}</figcaption></figure>`;
-  const facts=[['Tasted',day(w.tasted)],['Where',w.venue],['Colour',w.colour],['Country',w.country],['Region',w.region],['Grapes',w.grapes],['Style',w.style],['ABV',w.abv],['Bottle',w.ml?w.ml+' ml':''],['Paid',w.paid]].filter(x=>x[1]);
+  const wine=isWine(w),kind=type(w).toLowerCase(),several=wines.some(x=>type(x)!==type(w));
+  const pic=(src,cap,note)=>`<figure><div class="ph">${src?`<img src="${src}" alt="${cap} of ${esc(w.wine)}">`:cap+' to come'}</div><figcaption>${cap}${src&&note?' · '+esc(note):''}</figcaption></figure>`;
+  // wines always show both labels; other drinks show only the photos they have
+  const pics=wine?[pic(f,'Front label',w.frontNote),pic(b,'Back label',w.backNote)]:[f||!b?pic(f,'Photo',w.frontNote):'',b?pic(b,f?'Second photo':'Photo',w.backNote):''].filter(Boolean);
+  const facts=[['Drink',several?type(w):''],['Tasted',day(w.tasted)],['Where',w.venue],['Colour',w.colour],['Country',w.country],['Region',w.region],['Grapes',w.grapes],['Style',w.style],...extra(w),['ABV',w.abv],['Bottle',w.ml?w.ml+' ml':''],['Paid',w.paid]].filter(x=>x[1]);
   const shop=url(w.shopUrl);
   const src=(Array.isArray(w.sources)?w.sources:[]).map(url).filter(Boolean);
-  $('#detail').innerHTML=`<a class="back" href="#">‹ All wines</a>
+  $('#detail').innerHTML=`<a class="back" href="#">‹ All drinks</a>
   <h2 class="name">${esc(w.wine)}</h2>
-  <div class="hero"><div class="pics">${pic(f,'Front label')}${pic(b,'Back label')}</div>
+  <div class="hero"><div class="pics${pics.length<2?' solo':''}">${pics.join('')}</div>
   <div class="big"><div class="score"><span class="sub">${esc([w.vintage,w.region,w.country].filter(Boolean).join(' · '))}</span><div>${hasR(w)?`<b>${esc(w.rating)}</b><span>out of 10</span>`:'<span>Not rated yet</span>'}</div></div>
   ${w.notes?`<blockquote><small>My tasting notes</small>${esc(w.notes)}</blockquote>`:''}
 </div></div>
-  <dl>${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  <dl>${facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <section><h3>Buying in Singapore</h3><div class="body"><div class="buy">${w.listed?`<b>S$${esc(w.listed)}</b>`:''}${w.shop?(shop?`<a href="${esc(shop)}">${esc(w.shop)}</a>`:`<span>${esc(w.shop)}</span>`):'<span class="muted">No Singapore seller found yet</span>'}</div>${w.buying?`<p>${esc(w.buying)}</p>`:''}</div></section>
-  ${w.aboutWine?`<section><h3>About the wine</h3><div class="body"><p>${esc(w.aboutWine)}</p></div></section>`:''}
-  ${w.aboutMaker?`<section><h3>About the winemaker</h3><div class="body"><p>${esc(w.aboutMaker)}</p></div></section>`:''}
+  ${w.aboutWine?`<section><h3>About the ${esc(kind)}</h3><div class="body"><p>${esc(w.aboutWine)}</p></div></section>`:''}
+  ${w.aboutMaker?`<section><h3>About the ${wine?'winemaker':'maker'}</h3><div class="body"><p>${esc(w.aboutMaker)}</p></div></section>`:''}
   ${src.length?`<section><h3>Sources</h3><div class="body"><ol>${src.map(u=>`<li><a href="${esc(u)}">${esc(u.replace(/^https:\/\/(www\.)?/,''))}</a></li>`).join('')}</ol>${w.checked?`<p class="muted">Last checked ${esc(day(w.checked))}</p>`:''}</div></section>`:''}`;
 }
 function route(){
@@ -174,7 +225,9 @@ function route(){
 }
 function render(){stats();cards();route()}
 $('#q').addEventListener('input',cards);
-$('#sort').addEventListener('change',cards);
+for(const id of ['#sort',...FILTERS.map(f=>f.el)])$(id).addEventListener('change',cards);
+$('#info').addEventListener('click',e=>{const d=e.target.dataset.do;if(d==='clear'){clear();$('#q').focus({preventScroll:true})}if(d==='blank'){$('#fPrice').value='none';cards();$('#fPrice').focus({preventScroll:true})}});
+$('h1 a').addEventListener('click',clear); // the title always leads to the full list
 window.addEventListener('hashchange',route);
 
 (async()=>{
@@ -183,9 +236,9 @@ window.addEventListener('hashchange',route);
     if(!r.ok)throw 0;
     const d=await r.json();
     wines=(Array.isArray(d)?d:[]).filter(w=>w&&typeof w.id==='string');
-    if(!wines.length)$('#msg').textContent='No wines logged yet.';
+    if(!wines.length)$('#msg').textContent='No drinks logged yet.';
     render();
-  }catch(e){$('#msg').textContent='Could not load the wines just now. Try reloading.'}
+  }catch(e){$('#msg').textContent='Could not load the list just now. Try reloading.'}
 })();
 
 /* Moving background: a small picture of slow, folding colour, redrawn about 30 times a second and stretched
